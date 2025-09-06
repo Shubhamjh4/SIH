@@ -50,6 +50,9 @@ urlpatterns = [
     path('logout/', logout_view, name='logout'),
     path('i18n/', include('django.conf.urls.i18n')),
     
+    # Django Allauth URLs
+    path('accounts/', include('allauth.urls')),
+    
     # Password Reset URLs
     path('password_reset/', auth_views.PasswordResetView.as_view(
         template_name='registration/password_reset_form.html',

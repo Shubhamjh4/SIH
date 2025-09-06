@@ -15,4 +15,5 @@ urlpatterns = [
     path('reset-password/', views.reset_password, name='reset-password'),
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('google-redirect/', views.google_login_redirect, name='google_redirect'),
 ]

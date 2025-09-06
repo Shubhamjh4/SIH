@@ -41,6 +41,9 @@ from .serializers import (
     EmailVerificationSerializer, PasswordResetRequestSerializer, PasswordResetConfirmSerializer
 )
 from .models import UserProfile
+from allauth.socialaccount.models import SocialApp
+from django.shortcuts import redirect
+from allauth.socialaccount.views import signup
 
 class AuthRateThrottle(AnonRateThrottle):
     rate = '5/minute'
@@ -196,3 +199,24 @@ class UserProfileViewSet(viewsets.ModelViewSet):
         profile.last_sync_date = timezone.now()
         profile.save()
         return Response({'status': 'sync successful'})
+
+def google_login_redirect(request):
+    """
+    Redirect directly to Google OAuth
+    """
+    from django.shortcuts import redirect
+    from allauth.socialaccount.models import SocialApp
+    from allauth.socialaccount.providers.google.provider import GoogleProvider
+    from allauth.socialaccount.providers.google.views import oauth2_login
+    
+    try:
+        # Get the Google app
+        app = SocialApp.objects.get(provider=GoogleProvider.id)
+        # Use the oauth2_login view directly
+        return oauth2_login(request)
+    except SocialApp.DoesNotExist:
+        from django.contrib import messages
+        messages.error(request, 'Google OAuth is not configured.')
+        return redirect('login')
+
+

@@ -37,6 +37,10 @@ whitenoise==6.6.0
 # Security
 django-ratelimit==4.1.0
 
+# Authentication
+django-allauth==0.57.0
+cryptography==45.0.7
+
 # Build system/runtime utilities (needed for pkg_resources)
 setuptools>=70.0.0
 wheel>=0.43.0
