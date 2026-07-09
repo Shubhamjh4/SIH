@@ -7,7 +7,7 @@ djangorestframework-simplejwt==5.3.0
 
 # CORS and API Documentation
 django-cors-headers==4.2.0
-drf-yasg==1.21.7
+#drf-yasg==1.21.7
 
 # Caching and Background Tasks
 django-redis==5.3.0
